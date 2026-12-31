@@ -22,11 +22,12 @@ function speedUp(S){const p=performance,pn=p.now.bind(p),t0=pn(),st=setTimeout,s
   p.now=()=>t0+(pn()-t0)*S;window.setTimeout=(f,t=0,...a)=>st(f,t/S,...a);window.setInterval=(f,t=0,...a)=>si(f,t/S,...a);
   window.requestAnimationFrame=f=>raf(()=>f(p.now()));Element.prototype.animate=function(...a){const r=an.apply(this,a);r.playbackRate=S;return r}}
 
-// atidaro žaidimą su norimu lygiu (testo režimas, užuominos jau matytos) ir uždaro pradžios ekraną
-export async function open({level=1,speed=1,width=412,height=860,scale=1,wire,storage={}}={}){
-  const c=await br.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+// atidaro žaidimą su norimu lygiu (testo režimas, užuominos jau matytos) ir uždaro pradžios ekraną; context – papildomi naršyklės nustatymai, init – kodas prieš žaidimą
+export async function open({level=1,speed=1,width=412,height=860,scale=1,wire,storage={},context={},init}={}){
+  const c=await br.newContext({viewport:{width,height},deviceScaleFactor:scale,isMobile:true,hasTouch:true,serviceWorkers:'block',...context});
   if(wire)await wire(c);
   if(speed!==1)await c.addInitScript(speedUp,speed);
+  if(init)await c.addInitScript(init);
   await c.addInitScript(o=>{if(localStorage.getItem('busjam.test2'))return;
     for(const [k,v] of Object.entries(o))localStorage.setItem('busjam.'+k,JSON.stringify(v))},{test2:1,level,unlocked:level,tramTip:1,mudTip:1,panHint:1,...storage});
   const p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));
