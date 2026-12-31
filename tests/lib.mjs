@@ -49,6 +49,14 @@ export const bot=(p,delay=400)=>p.evaluate(delay=>{let last=0;
     const id=game.sol.find(i=>game.inLot.has(i)&&!(COOP.on&&coopForeign(i,COOP.host?0:1))),el=document.querySelector(`#world .bus[data-id="${id}"]`);if(!el||!free(id))return;   // iš laikinos vietos grįžtančio dar nėra aikštelėje
     last=now;onTap(id,el)},50)},delay);
 
+// skaičiuoja į stotelę važiuojančius autobusus (TRAM.all) ir tuos, kurie ekrane užvažiavo ant tramvajaus ar ant laukiančio autobuso (TRAM.hit).
+// Dviese – tik savo: draugo stotelės keliai būna už ekrano, todėl jo autobusai čiuožia aikštelės kraštu
+export const watchTram=p=>p.evaluate(()=>{const go=animatePath,T=window.TRAM={all:0,hit:new Set()},mine=f=>!COOP.on||game.S[COOP.host?0:1].slots.some(s=>s&&COOP.flies[s.busId]===f);
+  animatePath=(f,pts,v,...a)=>{if(v===620&&mine(f))f._to=++T.all;return go(f,pts,v,...a)};
+  setInterval(()=>{const z=cell*V.z,m=z*.12,on=(x,y)=>r=>x>r.left+m&&x<r.right-m&&y>r.top+m&&y<r.bottom-m,cars=[...document.querySelectorAll('#world .mov')].filter(e=>game.movers[+e.dataset.m].kind==='tram'&&+getComputedStyle(e).opacity>.5).map(e=>e.getBoundingClientRect()),stay=[...document.querySelectorAll('#world .bus.tw .bimg')].map(e=>e.getBoundingClientRect());
+    if(cars.length||stay.length)document.querySelectorAll('#fx .fly').forEach(f=>{const d=f._b3;if(!f._to||!d)return;const r=f.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,a=d.a*Math.PI/180,L=(d.len/2-.15)*z;   // penki taškai išilgai autobuso
+      if([-1,-.5,0,.5,1].some(k=>cars.some(on(x+Math.sin(a)*L*k,y-Math.cos(a)*L*k)))||stay.some(on(x,y)))T.hit.add(f._to)})},30)});
+
 // mažas MQTT brokeris pačiame teste – vietoj viešų serverių
 export function broker(){const all=new Set();
   const serve=ws=>{const me={ws,subs:new Set()};let buf=Buffer.alloc(0);all.add(me);ws.onClose(()=>all.delete(me));
