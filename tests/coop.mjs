@@ -8,9 +8,12 @@ await h.evaluate(()=>hostStart());const room=await h.evaluate(()=>MP.room);await
 await both(p=>p.waitForFunction(()=>MP.open&&MP.peerVer,null,{timeout:15000}));
 await h.evaluate(L=>{VS.cfg.mode='coop';VS.cfg.L=L;vsStart('coop',L)},LEVEL);
 await both(p=>p.waitForFunction(()=>COOP.on&&!VS.lock,null,{timeout:15000}));check(true,'telefonai susijungė, žaidimas dviese prasidėjo');
+const off=await both(p=>p.evaluate(()=>Math.max(...[...game.inLot].map(id=>{const r=lotEl(id).getBoundingClientRect(),m=busMid(game.buses[id]);return Math.hypot(r.left+r.width/2-m.x,r.top+r.height/2-m.y)}))));
+check(off.every(d=>d<2),'autobusai nupiešti ten, nuo kur pajudės',off);
 
 // kiekvienas paspaudžia savo ekrane matomą autobusą, kuriam dabar tektų laukti tramvajaus
-const find=p=>p.evaluate(()=>{const seen=id=>{const r=lotEl(id).querySelector('.bimg').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&!!e.closest(`.bus[data-id="${id}"]`)};const g=game,me=COOP.host?0:1,now=performance.now();for(const id of g.inLot){const b=g.buses[id];if(coopForeign(id,me)||b.lock>0||b.kind==='esc'||b.hidden||!seen(id))continue;const r=g.ray(b);if(r.blocked||g.inCells(g.robs,r.x,r.y)>=0||g.movers.some((m,i)=>g.moverAt(i,now).some(c=>c[0]===r.x&&c[1]===r.y)))continue;
+const find=p=>p.evaluate(()=>{const seen=id=>{const r=lotEl(id).querySelector('.bimg').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!e&&!!e.closest(`.bus[data-id="${id}"]`)};const g=game,me=COOP.host?0:1,now=performance.now();for(const id of g.inLot){const b=g.buses[id];if(coopForeign(id,me)||b.lock>0||b.kind==='esc'||b.hidden||!seen(id))continue;const r=g.ray(b);if(r.blocked||g.inCells(g.robs,r.x,r.y)>=0||[0,400,800].some(t=>g.movers.some((m,i)=>g.moverAt(i,now+t).some(c=>c[0]===r.x&&c[1]===r.y))))continue;   // kol paspaudimas nukeliaus pas kūrėją, tramvajus gali pajudėti
+   
     const l=g.inCells(g.lights,r.x,r.y);if(l>=0&&(g.red(l,now)||g.red(l,now+900)))continue;const si=g.S[me].slots.findIndex(s=>!s),rg=route(r.x,r.y,cBayCenter(me,si,b.len).x,me?g.H:-1);if(tramDelay(rg,Math.min(3200,rg.length*170+500))>=3500)return id}return null});
 let a=null,b=null;if(await h.evaluate(()=>game.movers.some(m=>m.kind==='tram'))){
   for(let i=0;i<300&&(a==null||b==null);i++){[a,b]=await both(find);if(a==null||b==null)await h.waitForTimeout(50)}

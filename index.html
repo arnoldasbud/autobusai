@@ -2300,9 +2300,9 @@ function showHints(){const it=hintItems();showCard(`<h2>💡 Šiame lygyje</h2><
   $('hok').onclick=()=>$('overlay').classList.remove('show');$('hint').classList.remove('new');
   const seen=store.get('busjam.seenHints',{});it.forEach(h=>seen[h[0]]=1);store.set('busjam.seenHints',seen)}
 function toast(t,s){const el=$('toast');el.innerHTML=t+(s?`<small>${s}</small>`:'');el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
-function layout(){
+function layout(){   // M (aikštelės paraštę) nustato buildWorld: jei keistume čia, dviejų žaidėjų režimuose autobusai važiuotų pro šalį nuo kelio
   const w=worldOf(level),vw=$('view').clientWidth;
-  cell=Math.max(44,Math.min(58,Math.floor(vw/(game.W+3.4))));M=Math.round(cell*.7);U=Math.round(cell*.86);
+  cell=Math.max(44,Math.min(58,Math.floor(vw/(game.W+3.4))));U=Math.round(cell*.86);
   document.documentElement.style.setProperty('--curb',w.curb);{const hc={Miestas:['#1d3557','#0f1b2d','#3b82f6'],Miškas:['#1f4d2c','#0c2214','#22c55e'],Dykuma:['#7a3b12','#2e1607','#f59e0b'],Žiema:['#1e3a7a','#0c1a3d','#38bdf8']}[w.name]||['#1d3557','#0f1b2d','#3b82f6'];const ds=document.documentElement.style;ds.setProperty('--hd1',hc[0]);ds.setProperty('--hd2',hc[1]);ds.setProperty('--wa',hc[2])}
   document.body.style.backgroundImage=css(w.out);document.body.style.backgroundSize=cell*4.2+'px';
   $('platform').style.background=css(w.plat);$('platform').style.backgroundSize=cell*2+'px';
