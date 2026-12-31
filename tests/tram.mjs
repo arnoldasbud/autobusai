@@ -52,7 +52,7 @@ async function many(){const p=await open({level:LEVEL}),ids=[];for(let i=0;i<3;i
 
 // 54 lygyje 5-as autobusas stovi už 37-o: kol priekinis laukia tramvajaus, kiaurai jo nevažiuoja
 async function behind(){const p=await open({level:54});await watchTram(p);
-  const r=await (await p.waitForFunction(()=>{const g=game,b=g.buses[37],r=g.ray(b),now=performance.now();if([0,300].some(t=>g.movers.some((m,i)=>g.moverAt(i,now+t).some(c=>c[0]===r.x&&c[1]===r.y)))||trip(b,{ex:r.x,ey:r.y},bayCenter(0,b.len).x,-1,q=>flyPath(b,q,0)).d<2500)return false;
+  const r=await (await p.waitForFunction(()=>{const g=game,b=g.buses[37],r=g.ray(b),now=performance.now(),l=g.inCells(g.lights,r.x,r.y);if(l>=0&&g.red(l,now)||[0,300].some(t=>g.movers.some((m,i)=>g.moverAt(i,now+t).some(c=>c[0]===r.x&&c[1]===r.y)))||trip(b,{ex:r.x,ey:r.y},bayCenter(0,b.len).x,-1,q=>flyPath(b,q,0)).d<2500)return false;
     onTap(37,lotEl(37));onTap(5,lotEl(5));return [37,5].map(id=>TW.has(id)?Math.round(TW.get(id).t1-now):0)},null,{polling:100,timeout:20000})).jsonValue();
   check(r[0]>2000&&r[1]>=r[0]+50,'už laukiančio stovintis autobusas pajuda tik po jo',r);
   const ok=await Promise.all([arrive(p,0),arrive(p,1)]);check(ok.every(Boolean)&&!await p.evaluate(()=>TRAM.hit.size),'abu atvažiuoja, nė vienas nepravažiuoja kiaurai',ok);check(!p.errors.length,'be klaidų',p.errors);await p.done()}
