@@ -1,1 +1,1 @@
-{"version": "2.2.4", "notes": "Užduotis „3 tos pačios spalvos iš eilės“ skiriama tik tuose lygiuose, kur ji tikrai įvykdoma; kituose – kita užduotis."}
+{"version": "2.3.0", "notes": "Netyčinis „atgal“ braukimas nebeuždaro žaidimo, nebaigtas lygis išsaugomas ir tęsiamas, o be interneto visada atsidaro naujausia versija"}

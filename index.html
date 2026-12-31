@@ -10,7 +10,7 @@
 <style>
 body.paused .st,body.paused .st *{animation-play-state:paused!important}.pm{display:flex;flex-direction:column;gap:8px}.pm2{display:flex;gap:8px}.pm2 button{flex:1}
 #station2{margin:0 10px;flex:none;position:relative;z-index:2}#bays2{display:grid;position:relative}#bays2 .bay{transform:rotate(180deg)}#bays2.shake{animation:shake .3s}#platform2{height:50px;position:relative;border-top:5px solid #f2c94c}#queue2{position:absolute;left:6px;top:9px;right:56px;height:34px}#sign2{position:absolute;right:6px;top:7px;width:44px;height:38px;border-radius:6px;background:#c2410c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:800;line-height:1.1}#sign2 b{font-size:13px}.cols{display:flex;gap:8px;justify-content:center}.cols i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-#home{position:fixed;inset:0;z-index:29;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2b3b52,#0e131a 75%)}#home.show{display:flex}.hm{width:min(320px,86vw);display:flex;flex-direction:column;gap:10px;text-align:center}.hm h1{margin:0;font:900 40px/1.05 system-ui;color:#fbbf24;text-shadow:0 3px 0 #7c2d12}.hlogo{width:54px;height:108px;margin:0 auto;transform:rotate(-12deg)}.hst{margin:0 0 6px;color:#a9b6c3;font-weight:700}.hm button{padding:14px;font-size:17px}.hm button.big{font-size:22px;padding:18px}
+#home{position:fixed;inset:0;z-index:29;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#2b3b52,#0e131a 75%)}#home.show{display:flex}.hm{width:min(320px,86vw);display:flex;flex-direction:column;gap:10px;text-align:center}.hm h1{margin:0;font:900 40px/1.05 system-ui;color:#fbbf24;text-shadow:0 3px 0 #7c2d12}.hlogo{width:54px;height:108px;margin:0 auto;transform:rotate(-12deg)}.hst{margin:0 0 6px;color:#a9b6c3;font-weight:700}.hm button{padding:14px;font-size:17px}.hm button.big{font-size:22px;padding:18px}.hm button.big small{display:block;font-size:13px;font-weight:700;opacity:.85;margin-top:3px}
 .achb{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:80;display:flex;gap:10px;align-items:center;background:#1f2a36;border:2px solid #fbbf24;border-radius:14px;padding:8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4);min-width:260px}.achb b{font-size:30px}.achb small{display:block;color:#fbbf24;font-weight:800;font-size:11px}.achb strong{display:block;font-size:16px}.achb span{font-size:12px;color:#a9b6c3}
 .achl{display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow:auto;text-align:left}.acha{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.05);border-radius:10px;padding:7px 9px;opacity:.75}.acha.got{opacity:1;background:rgba(251,191,36,.12)}.acha b{font-size:24px}.acha div{flex:1}.acha strong{display:block;font-size:14px}.acha span{font-size:12px;color:#a9b6c3}.acha i{display:block;height:5px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:4px;overflow:hidden}.acha u{display:block;height:100%;background:#fbbf24}.acha small{font-size:10px;color:#a9b6c3}.acha em{font-style:normal;font-size:12px;font-weight:800;color:#fde68a}
 #opp{display:none;align-items:center;gap:8px;padding:5px 10px;background:#2a1d10;color:#fed7aa;font:700 12px system-ui;border-bottom:1px solid #7c2d12;position:relative;z-index:5}#opp.on{display:flex}#opp .obar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden}#opp .obar i{display:block;height:100%;background:#fb923c;transition:width .4s}#card button.cont{background:#16a34a}#card button.cont:disabled{opacity:.45}#card .coin{color:#fde68a;font-weight:800}#card .wst{font-size:14px;color:#fde68a}#card button.wait{background:#713f12;color:#fde68a}#opp .ost{font-size:11px;border-radius:6px;padding:1px 5px}#opp .ost.bad{background:#7f1d1d;color:#fecaca}#opp .ost.warn{background:#713f12;color:#fde68a}#opp .osc{background:#7c2d12;border-radius:6px;padding:1px 6px}
@@ -364,7 +364,7 @@ function params(L){
   if(GENCOOP){mech.specials=[];mech.chal=false;mech.mod=null;mech.stroller=0}
   return {ll,W,H,rc,rb,n,colors,win,slots:GENCOOP?4:ll>50?6:5,long:0.45,boss,easy,big,mega,roads,mech};
 }
-const VERSION='2.2.4';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
+const VERSION='2.3.0';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
 const VIPC=8,HIDC=9,ESCC=10,KIDC=11;
 /* kelio atkarpa tarp sankryžų, į kurią veda langelis (x,y) – kliūtys ir šviesoforai uždaro visą atkarpą */
 function segOf(W,H,rc,rb,x,y){
@@ -2191,7 +2191,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 let unlocked=store.get('busjam.unlocked',1),level=store.get('busjam.level',1),best=store.get('busjam.stars',{});
 let holdUntil=0,game,cell,U,M,WW=0,WH=0,startT=0,endT=0,gen=0,curWorld=null;const qEls=new Map(),V={z:1,tx:0,ty:0};
 
-function newGame(L,showWorld,vs){
+function newGame(L,showWorld,vs,run){
   if(!vs&&typeof DAILY!=='undefined'&&DAILY&&DAILY.on){if(L===DAILY.L)vs='daily';else DAILY.on=false}
   if(typeof PZ!=='undefined'){PZ.on=false;document.body.classList.remove('paused')}
   if(L<1)L=1;if(!vs&&typeof VS!=='undefined'&&VS&&!VS.on)VS.lock=false;if(!vs){while(L>1&&!playable(L))L--;if(typeof VS!=='undefined'&&VS.on){mpSend({t:'quit'});VS.on=false;VS.playing=false;VS.lock=false;VS.res=null;$('opp').classList.remove('on');$('boost').style.visibility=''}}
@@ -2199,6 +2199,7 @@ function newGame(L,showWorld,vs){
   if(vs!=='coop'&&typeof coopOff==='function')coopOff();
   game=vs==='coop'?new CoopGame(level):new Game(level);startT=0;endT=0;
   if(vs===true)game.lt=null;if(game.lt==='rush'){game.arrived=RUSH.start;game.rushMax=RUSH.max;const nb=game.buses.length;game.rushRate=Math.max(1,Math.min(1.7,game.queue.length/nb/(4.6+nb*.03)))}   // piko valanda: ~1 autobusas per 5 s$('sign').classList.toggle('rush',game.lt==='rush');
+  game.fp=runFp(game);if(run)runApply(run);   // nebaigtas lygis: atkuriam būseną dar prieš piešiant
   const w=worldOf(level);
   $('lvlLabel').textContent=vs==='daily'?'📅 Dienos':'Lygis '+lLoc(level)+KICON[kindOf(level)];$('worldLabel').textContent=w.emoji+' '+w.name+(wIdx(level)>=WORLDS.length?' '+(Math.floor(wIdx(level)/WORLDS.length)+1):'');
   $('prev').disabled=level<=1;$('next').disabled=!playable(level+1);
@@ -2213,7 +2214,7 @@ function newGame(L,showWorld,vs){
   else if(kd==='boss'||kd==='big'||kd==='mega'){toast({boss:'🔥 Bosas',big:'👑 Didysis bosas',mega:'💀 Bosų bosas'}[kd],{pax:'VIP keleiviai laukia neilgai',bus:'VIP autobusas laukia neilgai',esc:'VIP išvažiuos tik po palydos 🚓',all:'VIP: palyda, nekantrūs keleiviai ir autobusas'}[game.mech.vip]);setTimeout(()=>sfx('boss'),300)}
   else if(game.mech.first&&game.mech.on.length)toast(game.mech.on.map(m=>mechName(m,w.name)).join(' · '),MECHSUB[game.mech.on[game.mech.on.length-1]]);
   else if((WW*V.z>$('view').clientWidth+2||WH*V.z>$('view').clientHeight+2)&&!store.get('busjam.panHint',0)){store.set('busjam.panHint',1);toast('👆 Slink pirštu','Dviem pirštais – mastelis')}
-  VIP.paxT=0;VIP.busDl=0;VIP.last=-1;VIP.mult=1;plowT=0;holdUntil=0;COMBO.flow=0;comboReset();setTimeout(revealAll,50);
+  VIP.paxT=0;VIP.busDl=0;VIP.last=-1;VIP.mult=1;plowT=0;holdUntil=0;COMBO.flow=0;comboReset();if(run)runTimers(run);setTimeout(revealAll,50);
   const hi=hintItems(),seen=store.get('busjam.seenHints',{}),fresh=hi.filter(h=>h[0]!=='chal'&&!seen[h[0]]);
   $('hint').classList.toggle('new',hi.some(h=>h[0]!=='chal'&&h[0]!=='basic'));
   if(fresh.length&&!vs){const g0=gen;setTimeout(()=>{if(gen===g0&&game.moves===0&&!HOME.on)showHints()},900)}
@@ -2514,10 +2515,11 @@ function flyAway(b,res,el){
   const rp=compress(route(res.ex,res.ey,sp.x+U*2).map(([x,y])=>toScreen(wx(x),wy(y))));rp.forEach(q=>{q.y=Math.max(q.y,cy0)});
   const T=rp[rp.length-1].y,wp=compress([{x:cx,y:cy},...rp,{x:sp.x+U*2.2,y:T},{x:sp.x+U*2.2,y:sp.y},{x:sp.x,y:sp.y,s:U/base}]);
   const pts=headings([{pts:roundCorners(wp,base*.7)}]),f=makeFly(b,base);f.classList.add('escf');sfx('horn');
-  animatePath(f,pts,650).onfinish=()=>{f.remove();const e=document.createElement('div');e.className='escp';e.dataset.bid=b.id;
-    Object.assign(e.style,{width:U*b.len+'px',height:U+'px',left:(sp.x-sp.rel.left-U*b.len/2)+'px',top:(sp.y-sp.rel.top-U/2)+'px'});
-    e.innerHTML=b25imgHTML(b.color,b.len,3,b.kind,false,false,U);$('esczone').appendChild(e)};
+  animatePath(f,pts,650).onfinish=()=>{f.remove();escPark(b,sp)};
 }
+function escPark(b,sp){const e=document.createElement('div');e.className='escp';e.dataset.bid=b.id;
+  Object.assign(e.style,{width:U*b.len+'px',height:U+'px',left:(sp.x-sp.rel.left-U*b.len/2)+'px',top:(sp.y-sp.rel.top-U/2)+'px'});
+  e.innerHTML=b25imgHTML(b.color,b.len,3,b.kind,false,false,U);$('esczone').appendChild(e)}
 function escortsLeave(){const T=roadY();[...$('esczone').children].forEach((e,k)=>{const b=game.buses[+e.dataset.bid],r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;e.remove();
   const pts=headings([{pts:roundCorners([{x,y},{x:x-U*1.2,y},{x:x-U*1.2,y:T},{x:innerWidth+U*4,y:T}],U*.7).map((q,i,a)=>({...q,s:1}))}]);
   pts.forEach(q=>q.s=1);const f=makeFly(b,U);setTimeout(()=>{sfx('horn');animatePath(f,pts,520).onfinish=()=>f.remove()},700+k*350);stkSet(f,x-U/2,y-U,-90)})}
@@ -2544,7 +2546,7 @@ function claimOldChests(){if(tmOn())return;const got=store.get('busjam.chests',{
   if(!n)return;store.set('busjam.chests',got);store.set('busjam.freeB',store.get('busjam.freeB',0)+n);sfx('chest');toast(`🎁 ${n} skryn${n===1?'ia':n<10?'ios':'ių'} už jau įveiktus lygius`,`+${c} 🪙 ir ${n} nemokam${n===1?'a pagalba':'os pagalbos'}`)}
 function showBoost(){const bank=starBank(),fb=store.get('busjam.freeB',0);showCard(`<h2>🧰 Pagalbos</h2><p>Turi 🪙 ${bank}${testMode?' · testo režime nemokamai':''}${fb?` · 🎁 nemokamų: ${fb}`:''}</p><p style="font-size:13px">Monetas gauni už kiekvieną įveiktą lygį – ir kartodamas.</p><div class="hl">${BOOST.map(b=>`<div><b>${b.ic}</b><p><strong>${b.name} – ${b.cost} 🪙</strong>${b.txt}</p><button class="bb" data-b="${b.id}" ${(!testMode&&!fb&&bank<b.cost)||game.status!=='play'||(b.id==='clear'&&!game.robs.some(o=>o.on))||(b.id==='slot'&&game.nSlots>game.baseSlots)||(b.id==='vip'&&(game.vipId<0||VIP.mult>1))?'disabled':''}>Naudoti</button></div>`).join('')}</div><button id="bx">Uždaryti</button>`);
   $('bx').onclick=()=>$('overlay').classList.remove('show');
-  document.querySelectorAll('.bb').forEach(bt=>bt.onclick=()=>{const B=BOOST.find(x=>x.id===bt.dataset.b),fb2=store.get('busjam.freeB',0);if(fb2>0)store.set('busjam.freeB',fb2-1);else if(!testMode)addCoins(-B.cost);achAdd('boost',1);$('overlay').classList.remove('show');sfx('unlock');
+  document.querySelectorAll('.bb').forEach(bt=>bt.onclick=()=>{const B=BOOST.find(x=>x.id===bt.dataset.b),fb2=store.get('busjam.freeB',0);if(fb2>0)store.set('busjam.freeB',fb2-1);else if(!testMode)addCoins(-B.cost);game.helped=1;achAdd('boost',1);$('overlay').classList.remove('show');sfx('unlock');
     if(B.id==='crane'){game.crane=true;toast('🏗️ Paspausk autobusą','Kranas jį pakels į stotelę')}
     else if(B.id==='vip'){VIP.mult=2;const n=performance.now();if(VIP.busDl)VIP.busDl+=Math.max(0,VIP.busDl-n);if(VIP.paxT)VIP.paxT-=Math.max(0,(VIP.easy?30000:24000)-(n-VIP.paxT));toast('⏸ VIP kantrybė','Laukia dvigubai ilgiau')}
     else if(B.id==='slot'){game.addSlot();buildBays();renderSlots();toast('➕ Atsirado '+game.nSlots+'-a vieta','')}
@@ -2608,6 +2610,7 @@ function bumpFx(b,res,el){if(typeof bangFx==='function')bangFx(b);
   },dur*.42);
 }
 function onTap(id,el){
+  if(PZ.on)resumeGame();   // paspausta dar nespėjus baigtis pauzei – kitaip laikrodis nušoktų į priekį
   if(game.status!=='play')return;if(VS.lock)return;if(COOP.on)return coopLocalTap(id,el);
   if(game.buses[id])game.buses[id].touch=performance.now();
   if(stormCovers(id)){sfx('locked');toast('🌪️ Audra – palauk','');return}
@@ -2940,7 +2943,7 @@ $('restart').onclick=()=>{if(VS.playing){showCard(`<h2>🏳️ Pasiduoti?</h2><p
   newGame(level)};
 /* ===================== PAUZĖ IR PAGRINDINIS MENIU ===================== */
 var PZ={on:false,t0:0};
-function pauseGame(){if(PZ.on||!game||game.status!=='play'||VS.playing)return;PZ.on=true;PZ.t0=performance.now();document.body.classList.add('paused')}
+function pauseGame(){if(PZ.on||!game||game.status!=='play'||VS&&VS.playing)return;PZ.on=true;PZ.t0=performance.now();document.body.classList.add('paused')}
 function resumeGame(){if(!PZ.on)return;PZ.on=false;document.body.classList.remove('paused');const dt=performance.now()-PZ.t0;if(!game)return;
   if(startT&&!endT)startT+=dt;COMBO.flow+=dt;if(VIP.paxT)VIP.paxT+=dt;if(VIP.busDl)VIP.busDl+=dt;if(plowT)plowT+=dt;
   game.robs.forEach(o=>{if(o.dl)o.dl+=dt});Object.keys(game.readyAt).forEach(k=>{if(game.readyAt[k]!=null)game.readyAt[k]+=dt});game.buses.forEach(b=>{if(b.touch)b.touch+=dt});renderStats()}
@@ -2966,7 +2969,7 @@ function openPause(){pauseGame();$('menu').classList.remove('show');const vs=VS.
   $('psn').onclick=()=>{$('snd').onclick();$('psn').textContent=AU.on.s||AU.on.m?'🔊 Garsas: įjungtas':'🔇 Garsas: išjungtas'}}
 $('pause').onclick=openPause;
 // pauzė baigiasi, kai uždaromi visi langai
-setInterval(()=>{if(PZ.on&&!$('overlay').classList.contains('show')&&!$('menu').classList.contains('show'))resumeGame()},200);
+setInterval(()=>{if(PZ.on&&!HOME.on&&!$('overlay').classList.contains('show')&&!$('menu').classList.contains('show'))resumeGame()},200);
 function busPreview(pid){const o=PAINT;PAINT=pid;const h=b25imgHTML(1,2,0,'n',false,false,36);PAINT=o;return h}
 function openPaints(){const got=achStats().got;showCard(`<h2>🎨 Autobusų dažai</h2><p style="font-size:13px">Dažai keičia tik išvaizdą. Naujus atrakini gaudamas pasiekimus.</p><div class="paints">${PAINTS.map(p=>{const ok=!p.ach||got[p.ach];const a=p.ach?ACH.find(x=>x.id===p.ach):null;return `<button class="pt${PAINT===p.id?' on':''}${ok?'':' lock'}" data-p="${p.id}" ${ok?'':'disabled'}><span class="pv">${busPreview(p.id)}</span><b>${p.n}</b><small>${ok?(PAINT===p.id?'✓ Pasirinkta':'Pasirinkti'):'🔒 '+(a?a.ic+' '+a.n:'')}</small></button>`}).join('')}</div><button id="pb">← Atgal</button>`);
   $('pb').onclick=openSettings;document.querySelectorAll('.pt').forEach(b=>b.onclick=()=>{PAINT=b.dataset.p;store.set('busjam.paint',PAINT);BIMG.clear();sfx('unlock');if(game){buildWorld();defaultView();renderSlots()}openPaints()})}
@@ -3028,7 +3031,7 @@ const dayNo=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),
 function dailyLevel(day=dayNo()){const h=Math.abs(Math.imul(day^0x5bd1e995,0x27d4eb2d)>>>0);return (day%4)*100+20+h%70}
 function dailyState(){const s=store.get('busjam.daily',{});return s}
 function dailyDone(){return dailyState().d===dayNo()}
-function startDaily(){hideHome();DAILY.on=true;DAILY.L=dailyLevel();newGame(DAILY.L,false,'daily');toast('📅 Dienos iššūkis',dailyDone()?'Šiandien jau įveikta – žaidi dėl smagumo':'Įveik ir gauk 🪙')}
+function startDaily(){hideHome();if(DAILY.on&&runOn())return toast('▶ Tęsiam','Dienos iššūkis');DAILY.on=true;DAILY.L=dailyLevel();newGame(DAILY.L,false,'daily');toast('📅 Dienos iššūkis',dailyDone()?'Šiandien jau įveikta – žaidi dėl smagumo':'Įveik ir gauk 🪙')}
 function dailyWin(g){const el=endT-startT,st=game.stars(el),s=dailyState(),day=dayNo(),first=s.d!==day;let coin=0,streak=s.streak||0;
   if(first&&tmOn()){}else if(first){streak=s.d===day-1?streak+1:1;coin=addCoins(25+st*5+Math.min(50,(streak-1)*5));store.set('busjam.daily',{d:day,st,streak,best:Math.max(streak,s.best||0)});achAdd('daily',1);achSet('streak',streak)}
   else if(!tmOn()&&st>(s.st||0)){s.st=st;store.set('busjam.daily',s)}
@@ -3086,18 +3089,54 @@ function openAch(back){const s=achStats(),n=ACH.filter(a=>s.got[a.id]).length;
   $('ab').onclick=()=>back?back():$('overlay').classList.remove('show')}
 /* ===================== PAGRINDINIS MENIU (atsidaro įjungus žaidimą) ===================== */
 var HOME={on:false};
-function showHome(){HOME.on=true;let tot=0;for(const k in best)tot+=best[k]||0;const w=worldOf(level);
+function showHome(){HOME.on=true;pauseGame();let tot=0;const run=runOn();for(const k in best)tot+=best[k]||0;const w=worldOf(level);
   const hb=(c,lane,d,dl)=>`<div class="hb ${lane}" style="animation-duration:${d}s;animation-delay:${dl}s">${b25imgHTML(c,2,lane==='r'?1:3,'n',false,false,36)}</div>`;
   $('home').innerHTML=`<div class="hscene"><i class="hcl" style="top:7%;animation-duration:70s;animation-delay:-20s"></i><i class="hcl" style="top:17%;animation-duration:95s;animation-delay:-60s;transform:scale(.7)"></i><i class="hcl" style="top:27%;animation-duration:80s;animation-delay:-5s;transform:scale(.85)"></i><div class="hcity"></div><div class="hroad">${hb(0,'r',9,-1)}${hb(1,'r',9,-5.5)}${hb(3,'l',11,-3)}${hb(2,'l',11,-8.5)}${hb(4,'r',9,-7.5)}</div></div>
    <div class="hm"><div class="hlogo">${b25imgHTML(5,2,1,'n',false,false,64)}</div><h1>Autobusų<br>spūstis</h1>
     <div class="hchips"><span>${w.emoji} ${w.name} · ${lLoc(level)} lygis</span><span>★ ${tot}</span><span>🪙 ${COINS}</span></div>
-    <button class="primary big" id="hpl">▶ ${game&&game.moves===0&&unlocked>1?'Tęsti':'Žaisti'}</button>
+    <button class="primary big" id="hpl">▶ ${run||game&&game.moves===0&&unlocked>1?'Tęsti':'Žaisti'}${run?`<small>${DAILY.on?'Dienos iššūkis':'Lygis '+lLoc(level)} · nebaigtas</small>`:''}</button>
     <button class="hday${dailyDone()?' done':''}" id="hdl"><b>📅</b><span>Dienos iššūkis<small>${dailyDone()?'Šiandien įveikta ✅':'Įveik ir gauk 🪙'}</small></span></button>
     <div class="hgrid"><button id="hlv"><b>🗺️</b>Lygiai</button><button id="hac"><b>🏆</b>Pasiekimai</button><button id="hmp"><b>👥</b>Dviese${MP&&MP.open?' ✓':''}</button><button id="hst"><b>⚙️</b>Nustatymai</button></div><button id="hst2" style="display:none"></button>
     <div class="ver">Versija ${VERSION}</div></div>`;$('home').classList.add('show');
-  $('hpl').onclick=()=>{auInit();hideHome()};$('hdl').onclick=()=>{auInit();startDaily()};$('hac').onclick=()=>openAch();$('hlv').onclick=()=>{hideHome();openMenu()};$('hmp').onclick=()=>openMP();$('hst').onclick=()=>openSettings()}
-function hideHome(){HOME.on=false;$('home').classList.remove('show')}
-HOME.on=true;newGame(level,false);showHome();setTimeout(achCheck,2500);setTimeout(claimOldChests,3500);
+  $('hpl').onclick=()=>{auInit();hideHome()};$('hdl').onclick=()=>{auInit();startDaily()};$('hac').onclick=()=>openAch();$('hlv').onclick=()=>{openMenu();hideHome()};$('hmp').onclick=()=>openMP();$('hst').onclick=()=>openSettings()}
+function hideHome(){HOME.on=false;$('home').classList.remove('show');if(!$('overlay').classList.contains('show')&&!$('menu').classList.contains('show'))resumeGame()}
+/* ===================== NEBAIGTAS LYGIS: IŠSAUGOJIMAS IR TĘSIMAS ===================== */
+// Jei programėlė užsidaro lygio viduryje („atgal“ gestu, išjungus ar telefonui ją uždarius), kitą kartą tęsiama nuo ten pat.
+// Visi laikai saugomi santykinai (kiek ms iki / po išsaugojimo), nes performance.now() įjungus iš naujo prasideda nuo nulio.
+function runFp(g){const s=JSON.stringify([g.W,g.H,g.rc,g.rb,g.buses.map(b=>[b.fx,b.fy,b.dir,b.len,b.color,b.cap,b.kind,b.lock,b.spin||0]),g.queue,g.wt,g.robs.map(o=>[o.kind||0,o.cells[0],o.t]),g.stype,g.mod,g.nSlots,g.mud,g.ice]);
+  let x=2166136261;for(let i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619);return x>>>0}   // lygio „pirštų atspaudas“: tęsiama tik jei po atnaujinimo lygis nepasikeitė
+const RUNK=['slots','stype','nSlots','qi','hd','moves','bumps','maxSlots','firstColor','exitCols','usedSpecial','lockTaps','cleanFail','grpSlot','grpLeft','crane','maxBack','limit','moveLimit','rushMax','rushRate','goldDone','helped'];
+const two=()=>!!(VS&&VS.on||COOP&&COOP.on);
+function runOn(){const g=game;return !!g&&!two()&&g.status==='play'&&(g.moves>0||g.helped)}
+let runKey='';
+function saveRun(){if(!game||two())return;   // žaidžiant dviese savo nebaigto lygio neliečiam
+  if(!runOn()){if(runKey!=='0'){runKey='0';store.set('busjam.run',0)}return}
+  const g=game,t=PZ.on?PZ.t0:performance.now(),r=v=>v?Math.round(v-t):null,s={};RUNK.forEach(k=>s[k]=g[k]);
+  s.buses=g.buses.map(b=>({...b,touch:r(b.touch)}));s.lot=[...g.inLot];s.robs=g.robs.map(o=>({...o,dl:r(o.dl)}));s.done=[...g.done].join('');s.arrived=g.arrived===Infinity?null:g.arrived;
+  s.ready={};for(const k in g.readyAt)s.ready[k]=r(g.readyAt[k]);
+  store.set('busjam.run',{fp:g.fp,L:level,day:DAILY.on?dayNo():0,el:startT?Math.round(t-startT):0,g:s,vip:{...VIP,paxT:r(VIP.paxT),busDl:r(VIP.busDl)},plow:r(plowT),combo:[COMBO.n,r(COMBO.flow)]});runKey=runSig()}
+const runSig=()=>[level,game.moves,game.qi,game.nSlots,game.crane,game.helped].join();
+function loadRun(){const r=store.get('busjam.run',0);if(!r||!r.fp||!r.g)return null;
+  if(r.day?(r.day!==dayNo()||r.L!==dailyLevel()):!playable(r.L))return null;return r}
+function runApply(r){const g=game,s=r.g;if(g.fp!==r.fp)throw new Error('lygis pasikeitė');
+  RUNK.forEach(k=>{if(s[k]!==undefined)g[k]=s[k]});g.arrived=s.arrived==null?Infinity:s.arrived;g.done=Uint8Array.from(s.done,Number);
+  g.buses.forEach((b,i)=>Object.assign(b,s.buses[i]));g.robs=s.robs;g.inLot=new Set(s.lot);
+  g.occ.fill(-1);g.inLot.forEach(id=>g.buses[id].cells.forEach(([x,y])=>g.occ[y*g.W+x]=id))}
+function runTimers(r){const g=game,now=performance.now(),a=v=>v==null?0:now+v,s=r.g;
+  startT=r.el>0?now-r.el:0;Object.assign(VIP,r.vip,{paxT:a(r.vip.paxT),busDl:a(r.vip.busDl)});plowT=a(r.plow);COMBO.n=r.combo[0];COMBO.flow=a(r.combo[1]);
+  g.buses.forEach(b=>b.touch=a(b.touch));g.robs.forEach(o=>o.dl=a(o.dl));g.readyAt={};for(const k in s.ready)g.readyAt[k]=a(s.ready[k]);
+  g.slots.forEach(q=>{if(q&&!q.ready)g.markReady(g.slots.indexOf(q),q.busId,now)});   // važiavę į stotelę – jau atvažiavo
+  PZ.on=true;PZ.t0=now;document.body.classList.add('paused');                          // laikas stovi, kol paspaudžiama „Tęsti“
+  renderSlots();renderQueue();renderStats();updChal();
+  if(g.vips.length&&!g.vips.some(v=>!g.inLot.has(v)&&!g.slots.some(q=>q&&q.busId===v)))g.esc.filter(id=>!g.inLot.has(id)).forEach((id,k)=>escPark(g.buses[id],escSpot(k)))}
+function resumeRun(r){if(!r)return false;const L0=level;
+  try{if(r.day){DAILY.on=true;DAILY.L=r.L}newGame(r.L,false,r.day?'daily':undefined,r);runKey=runSig();return true}
+  catch(e){store.set('busjam.run',0);level=L0;DAILY.on=false;PZ.on=false;document.body.classList.remove('paused');return false}}
+// išsaugom, kai kas nors pasikeičia (ėjimas, įlipęs keleivis, pagalba), ir kaskart išeinant iš žaidimo
+setInterval(()=>{if(game&&!two()&&(runOn()?runSig():'0')!==runKey)saveRun()},1500);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});addEventListener('pagehide',saveRun);
+try{if(/github\.io$/.test(location.hostname)&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}   // prašom naršyklės neištrinti išsaugoto progreso
+HOME.on=true;if(!resumeRun(loadRun()))newGame(level,false);showHome();setTimeout(achCheck,2500);setTimeout(claimOldChests,3500);
 /* ===================== VERSIJA IR ATNAUJINIMAI =====================
    VERSION – žaidimo versija. Ta pati turi būti version.json faile šalia.
    Dviejų žaidėjų režime telefonai susijungę pirmiausia apsikeis versijomis. */
@@ -3114,9 +3153,10 @@ async function checkUpdate(manual){
       say(`🆕 Yra nauja versija <b>${j.version}</b>${j.notes?' – '+j.notes:''}<br><button class="primary" id="cun" style="margin-top:8px;width:100%">Atnaujinti dabar</button>`,'#86efac');const b=$('cun');if(b)b.onclick=applyUpdate}
     else say(`✅ Turi naujausią versiją (${VERSION})`,'#86efac');
   }catch(e){say(navigator.onLine?'⚠️ Nepavyko pasiekti serverio. Patikrink internetą ir bandyk dar kartą.':'📴 Nėra interneto ryšio.','#fca5a5')}}
+// talpyklų čia netrinam: senas savo versijas išvalo sw.js, o kitų žaidimų kopijos tame pačiame adrese turi likti
 async function applyUpdate(){
   $('updb').textContent='Atnaujinama…';
-  try{if(UPD.reg){await UPD.reg.update()}const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
+  try{if(UPD.reg)await Promise.race([UPD.reg.update(),new Promise(r=>setTimeout(r,5000))])}catch(e){}
   location.reload()}
 $('updb').onclick=applyUpdate;$('updx').onclick=()=>$('upd').classList.remove('show');
 if(hosted()&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{UPD.reg=r}).catch(()=>{})}
@@ -3446,7 +3486,7 @@ function coopApply(ev){if(!game||!game.S)return;
   else if(ev.e==='ready'){game.cready(ev.st,ev.si,ev.id,ev.now);const f=COOP.flies[ev.id];if(f){f.remove();delete COOP.flies[ev.id]}cRenderSlots(ev.st);sfx('arrive')}
   else if(ev.e==='step'){coopStepFx(ev.st,game.cstep(ev.st,ev.now))}}
 /* --- pradžia ir pabaiga --- */
-function coopGo(L,local,m){hideHome();VS.want={me:null,op:null};if(!VS.on)VS.prev=level;VS.on=true;VS.coop=true;VS.playing=true;VS.res=null;VS.me=null;VS.opp={q:0,n:1,m:0,e:0,end:null};VS.lastL=L;VS.gid=m&&m.gid;VS.gt=performance.now();
+function coopGo(L,local,m){hideHome();VS.want={me:null,op:null};if(!VS.on){saveRun();VS.prev=level}VS.on=true;VS.coop=true;VS.playing=true;VS.res=null;VS.me=null;VS.opp={q:0,n:1,m:0,e:0,end:null};VS.lastL=L;VS.gid=m&&m.gid;VS.gt=performance.now();
   COOP.on=true;COOP.host=MP.role==='host';COOP.seq=0;COOP.want=0;COOP.buf=new Map();COOP.flies={};COOP.pre={};COOP.ended=false;
   if(!COOP.host&&m&&m.now)COOP.skew+=m.now-performance.now();
   $('card').classList.remove('wide');newGame(L,false,'coop');VS.lock=true;$('opp').classList.add('on');$('boost').style.visibility='hidden';layout();coopLayout();defaultView();renderOpp();
@@ -3468,7 +3508,7 @@ function coopMsg(m){if(m.t==='ct'){if(!COOP.host||!COOP.on||!game||!game.S||game
   if(m.t==='ce')return coopIn(m);
   if(m.t==='cquit'){if(COOP.on&&!COOP.ended){endT=performance.now();game.status='lose';coopEnd(false,COOP.host?1:0);toast('🏳️ Draugas pasidavė','')}}}
 /* --- versijų suderinimas ir atnaujinimas per ryšį --- */
-async function ownHtml(){try{const r=await fetch('./index.html',{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}try{const r=await caches.match('./index.html',{ignoreSearch:true})||await caches.match('./');if(r)return await r.text()}catch(e){}return null}
+async function ownHtml(){try{const r=await fetch('./index.html',{cache:'no-store'});if(r.ok)return await r.text()}catch(e){}try{const r=await caches.match('./')||await caches.match('./index.html',{ignoreSearch:true});if(r)return await r.text()}catch(e){}return null}
 async function sendUpdate(){mpCard(`<h2>📤 Siunčiamas atnaujinimas</h2><p>Draugo telefone senesnė versija (${MP.peerVer}). Siunčiu ${VERSION}…</p><div class="pbar"><i id="upb"></i></div>`);
   const h=await ownHtml();if(!h){mpCard('<h2>⚠️ Nepavyko</h2><p>Atnaujinkite abu telefonus per internetą.</p><button id="mpx">Gerai</button>');$('mpx').onclick=()=>$('overlay').classList.remove('show');return}
   const CH=30000,n=Math.ceil(h.length/CH);for(let i=0;i<n;i++){await new Promise(r=>setTimeout(r,150));mpSend({t:'up',i,n,ver:VERSION,d:h.slice(i*CH,(i+1)*CH)});const b=$('upb');if(b)b.style.width=((i+1)/n*100)+'%'}
@@ -3477,7 +3517,7 @@ async function gotUpdate(m){if(!MP.up||MP.up.ver!==m.ver)MP.up={ver:m.ver,parts:
   if(u.got===1)mpCard(`<h2>📥 Gaunamas atnaujinimas</h2><p>Versija ${m.ver} iš draugo telefono</p><div class="pbar"><i id="upb"></i></div>`);
   const b=$('upb');if(b)b.style.width=(u.got/m.n*100)+'%';
   if(u.got===m.n){const html=u.parts.join('');if(!html.includes('const VERSION=')){toast('⚠️ Atnaujinimas sugadintas','');return}
-    try{const ks=await caches.keys();const names=ks.length?ks:['busjam-v2'];for(const k of names){const c=await caches.open(k);const res=()=>new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}});await c.put(new URL('./',location).href,res());await c.put(new URL('./index.html',location).href,res())}
+    try{const ks=(await caches.keys()).filter(k=>k.startsWith('busjam-'));const names=ks.length?ks:['busjam-v3'];for(const k of names){const c=await caches.open(k);const res=()=>new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}});await c.put(new URL('./',location).href,res());await c.put(new URL('./index.html',location).href,res())}
       mpCard(`<h2>✅ Atnaujinta į ${m.ver}</h2><p>Žaidimas persikrauna…</p>`);setTimeout(()=>location.reload(),1200)}catch(e){mpCard('<h2>⚠️ Nepavyko įrašyti</h2><p>Atnaujink per internetą.</p>')}}}
 /* --- žinutės --- */
 function mpOnMsg(m){
@@ -3528,7 +3568,7 @@ function vsMsg(m,local){
   if(m.t==='pick'){VS.cfg.L=m.L;VS.want={me:null,op:null};return renderResult()}
   if(m.t==='want'){VS.want.op=m.w;vsWantCheck();if(VS.coop&&VS.cres&&!VS.playing)renderCoopEnd();else if(VS.res!=null&&!VS.playing)renderResult();else if(m.w)toast('🟠 Draugas pasiruošęs',ACTN[m.w.act]);return}
   if(window.coopMsg)coopMsg(m)}
-function vsGo(L){hideHome();VS.want={me:null,op:null};if(!VS.on)VS.prev=level;VS.on=true;VS.playing=true;VS.me=null;VS.opp={q:0,n:1,m:0,e:0,end:null};VS.combo=0;VS.lastL=L;VS.surv=VS.cfg.v==='surv';VS.survQ=0;VS.t0=0;
+function vsGo(L){hideHome();VS.want={me:null,op:null};if(!VS.on){saveRun();VS.prev=level}VS.on=true;VS.playing=true;VS.me=null;VS.opp={q:0,n:1,m:0,e:0,end:null};VS.combo=0;VS.lastL=L;VS.surv=VS.cfg.v==='surv';VS.survQ=0;VS.t0=0;
   $('card').classList.remove('wide');newGame(L,false,true);VS.lock=true;$('opp').classList.add('on');$('boost').style.visibility='hidden';layout();defaultView();renderOpp();
   let n=3;const tick=()=>{if(!VS.playing)return;if(n>0){showCard(`<div class="cd">${n}</div><p>${VS.cfg.bo3?`Raundas ${VS.round} · ${VS.score[0]}:${VS.score[1]}`:lvName(L)}</p>`);sfx('click');n--;setTimeout(tick,800)}
     else{$('overlay').classList.remove('show');VS.lock=false;startT=performance.now();VS.t0=startT;sfx('depart');toast('🚦 Važiuojam!','')}};tick()}
@@ -3575,8 +3615,8 @@ function renderResult(){if(VS.res==null||VS.playing)return;const a=VS.me,b=VS.op
   document.querySelectorAll('#card [data-a]').forEach(bt=>bt.onclick=()=>{const act=bt.dataset.a;vsWant(W.me&&W.me.act===act?null:act)});
   if($('lb'))$('lb').onclick=()=>{mpSend({t:'want',w:null});VS.want.me=null;openLobby()};
   $('qt').onclick=()=>{mpSend({t:'quit'});vsAbort()}}
-function vsAbort(msg){if(!VS.on)return;coopOff();VS.cres=null;VS.on=false;VS.playing=false;VS.lock=false;VS.res=null;$('opp').classList.remove('on');$('boost').style.visibility='';$('card').classList.remove('wide');
-  if(msg)toast('👥 '+msg,'');const p=VS.prev||level;newGame(p)}
+function vsAbort(msg){if(!VS.on)return;const run=loadRun();coopOff();VS.cres=null;VS.on=false;VS.playing=false;VS.lock=false;VS.res=null;$('opp').classList.remove('on');$('boost').style.visibility='';$('card').classList.remove('wide');
+  if(msg)toast('👥 '+msg,'');const p=VS.prev||level;if(!resumeRun(run))newGame(p)}   // po žaidimo dviese grįžtam į nebaigtą savo lygį
 function renderOpp(){const o=VS.opp;if(!o)return;
   if(VS.coop&&game&&game.S){const q=performance.now()-MP.last,st=MP.away?'<b class="ost warn">💤</b>':!MP.open?'<b class="ost bad">📴</b>':q>6000?'<b class="ost warn">⚠️</b>':'',a=game.qOf(0),A=game.S[0].queue.length,b=game.qOf(1),B=game.S[1].queue.length,me=COOP.host?0:1;
     $('opp').innerHTML=`<span class="on">🤝 Coop</span>${st}<div class="obar"><i style="width:${Math.round((a+b)/Math.max(1,A+B)*100)}%"></i></div><span class="ot">🔵 ${a}/${A}${me===0?' (tu)':''} · 🟠 ${b}/${B}${me===1?' (tu)':''}</span>`;return}const pct=o.end?(o.end.win?100:Math.round((o.end.q||o.q)/Math.max(1,o.n)*100)):Math.round(o.q/Math.max(1,o.n)*100);
@@ -3590,6 +3630,22 @@ function vsAttacked(){if(!VS.playing||!game||game.status!=='play')return;const b
   const cand=(game.segList||[]).filter(sg=>!busy.has(sg.cells[0].join())&&roadConn(game.W,game.H,game.road,[...game.robs.filter(o=>o.on).map(o=>o.cells),sg.cells]));if(!cand.length)return;const sg=cand[Math.floor(Math.random()*cand.length)];
   game.robs.push({kind:'atk',cells:sg.cells,vert:sg.vert,t:game.qi+4,dl:performance.now()+20000,on:true});addObsEl(game.robs.length-1);sfx('storm');toast('⚔️ Draugas atakavo!','Kelias užtvertas 4 keleiviams ar 20 s')}
 
+/* ===================== ANDROID „ATGAL“ GESTAS ===================== */
+// Braukimas nuo ekrano krašto Android telefone = „atgal“, o be istorijos jis uždaro programėlę. Laikom vieną papildomą istorijos įrašą:
+// „atgal“ nuima jį, ir vietoj išėjimo atidarom pauzę ar uždarom atvirą langą. Įrašą grąžinam po kito paspaudimo (to reikalauja naršyklė).
+const BACK={armed:!!(history.state&&history.state.busjam)};   // po perkrovimo įrašas jau yra – antro nebereikia
+function armBack(){if(BACK.armed)return;try{history.pushState({busjam:1},'');BACK.armed=true}catch(e){}}
+addEventListener('pointerup',armBack,true);addEventListener('click',armBack,true);addEventListener('keydown',armBack,true);   // lietimui naudotojo veiksmas užskaitomas tik atitraukus pirštą
+addEventListener('popstate',()=>{if(/join=/.test(location.hash))return;BACK.armed=false;saveRun();onBack()});
+function onBack(){const vis=b=>b&&!b.disabled&&b.offsetParent!==null,exit=()=>toast('👋 Išeiti iš žaidimo?','Braukite „atgal“ dar kartą');
+  if($('overlay').classList.contains('show')){
+    // langas turi „Tęsti“, „Atgal“ ar „Uždaryti“ – paspaudžiam jį; „cn“ spaudžiam tik lygių meniu klausime (pralaimėjus tas pats mygtukas leidžia monetas)
+    for(const id of ['pr','hok','qn','rn','tno','ab','sb','bx','sn','mpb','mpx','lx','pb',$('cy')?'cn':'']){const b=id&&$(id);if(vis(b)){b.click();return}}
+    if($('rx'))return $('overlay').classList.remove('show');
+    return exit()}   // pergalės, pralaimėjimo ar varžybų rezultato lange – pirmu „atgal“ niekur neišeinam
+  if($('menu').classList.contains('show')){$('mx').click();return}
+  if(HOME.on)return exit();   // antras „atgal“ iš karto – išeina (progresas išsaugotas)
+  if(game&&game.status==='play'&&!VS.lock)openPause()}
 </script>
 </body>
 </html>
