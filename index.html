@@ -263,6 +263,16 @@ button.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #1e40af,0 4px
 .st .l1,.st .l2{transform-origin:9px 19.8px}.st .a1,.st .a2{transform-origin:9px 11px}.st .hd{transform-origin:9.4px 8.6px}
 .st.walk .shd{animation:none}
 #bays::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(#9aa1ab,#6b7280);z-index:1;box-shadow:0 3px 5px rgba(0,0,0,.35)}
+/* autobusas laukia tramvajaus: ženkliukas virš jo, avariniai žibintai ir pažymėta vieta stotelėje */
+.twb{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+.twb div{position:absolute;left:0;bottom:7px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 7px 8px 5px;border-radius:10px;background:#111827;box-shadow:0 0 0 2px #facc15,0 4px 9px rgba(0,0,0,.5);color:#fff;font:900 13px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;animation:twp .28s cubic-bezier(.2,1.6,.4,1)}
+.twb div::before{content:'';position:absolute;left:calc(50% + var(--a,0px));bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:#facc15;border-bottom:0}
+.twb u{position:absolute;left:6px;right:6px;bottom:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}.twb u i{display:block;height:100%;background:#facc15;transform-origin:0 0}
+.twb svg{display:block;width:18px;height:18px}#toast svg{width:1.2em;height:1.2em;vertical-align:-.22em}
+.bus.tw .bimg{animation:twg .84s steps(1) infinite}@keyframes twg{0%{filter:drop-shadow(0 0 2px #ffb300) drop-shadow(0 0 5px #ffb300)}50%{filter:none}}
+.bus .hz{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 14%,#ffd21f 28%,rgba(255,170,0,.6) 44%,rgba(255,170,0,0) 70%);pointer-events:none;animation:twl .84s steps(1) infinite}@keyframes twl{0%{opacity:1}50%{opacity:0}}
+.twm{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;border:3px dashed var(--c);border-radius:11px;background:color-mix(in srgb,var(--c) 22%,transparent);pointer-events:none;transition:opacity .25s;animation:twp .28s ease-out}@keyframes twp{from{opacity:0;scale:.6}}
+.twm svg{display:block;width:28px;height:28px;padding:4px;border-radius:9px;background:#111827}.twm.flip svg{transform:rotate(180deg)}.bbus~.twm{opacity:0}
 </style>
 </head>
 <body>
@@ -364,7 +374,7 @@ function params(L){
   if(GENCOOP){mech.specials=[];mech.chal=false;mech.mod=null;mech.stroller=0}
   return {ll,W,H,rc,rb,n,colors,win,slots:GENCOOP?4:ll>50?6:5,long:0.45,boss,easy,big,mega,roads,mech};
 }
-const VERSION='2.3.0';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
+const VERSION='2.3.1';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
 const VIPC=8,HIDC=9,ESCC=10,KIDC=11;
 /* kelio atkarpa tarp sankryžų, į kurią veda langelis (x,y) – kliūtys ir šviesoforai uždaro visą atkarpą */
 function segOf(W,H,rc,rb,x,y){
@@ -1927,7 +1937,8 @@ function animatePath_3d(el,pts,speed,maxDur=3200){
   const v=$('view').getBoundingClientRect(),wr=$('world').getBoundingClientRect(),th=roadY()+.6*d.base,ins=pts.map(p=>p.y>th&&p.y<v.bottom+d.base);
   const kf=[],kw=[],wys=[],P=(p,t,a)=>({x:p.x+(a.x-p.x)*t,y:p.y+(a.y-p.y)*t,s:(p.s||1)+((a.s||1)-(p.s||1))*t});const sw=d.side/V.z;
   const push=(o,p,inside)=>{kf.push({offset:o,opacity:inside?0:1,transform:`translate(${p.x-d.side/2}px,${p.y-d.side/2}px) scale(${p.s})`});const X=(p.x-wr.left)/V.z,Y=(p.y-wr.top)/V.z;kw.push({offset:o,opacity:inside?1:0,transform:`translate(${X-sw/2}px,${Y-sw/2}px) scale(${p.s})`})};
-  for(let i=0;i<pts.length;i++){push(offs[i],pts[i],ins[i]);if(i<pts.length-1&&ins[i]!==ins[i+1]){const a=pts[i],b=pts[i+1],t=Math.abs(b.y-a.y)>1e-6?Math.max(0,Math.min(1,(th-a.y)/(b.y-a.y))):.5,o=offs[i]+(offs[i+1]-offs[i])*t,m=P(a,t,b);push(o,m,ins[i]);push(o,m,ins[i+1])}}
+  // Math.min – nuo apvalinimo paklaidos: su mažėjančiais laikais animacija nepaleidžiama, autobusas dingtų, o jo vieta liktų užimta
+  for(let i=0;i<pts.length;i++){push(offs[i],pts[i],ins[i]);if(i<pts.length-1&&ins[i]!==ins[i+1]){const a=pts[i],b=pts[i+1],t=Math.abs(b.y-a.y)>1e-6?Math.max(0,Math.min(1,(th-a.y)/(b.y-a.y))):.5,o=Math.min(offs[i+1],offs[i]+(offs[i+1]-offs[i])*t),m=P(a,t,b);push(o,m,ins[i]);push(o,m,ins[i+1])}}
   if(ins.some(x=>x)){if(!d.tw){const tw=document.createElement('div');tw.className='flyw f3';tw.style.cssText=`position:absolute;left:0;top:0;width:${sw}px;height:${sw}px;pointer-events:none;will-change:transform`;const c=document.createElement('canvas');c.width=el.firstChild.width;c.height=el.firstChild.height;c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%';tw.appendChild(c);$('world').appendChild(tw);d.tw=tw}
     d.tw.style.transform=kw[0].transform;d.tw.style.opacity=kw[0].opacity;d.twAnim=d.tw.animate(kw,opt);d.wy=pts.map(p=>(p.y-wr.top)/V.z)}
   else if(d.tw){d.tw.remove();d.tw=null}
@@ -2195,7 +2206,7 @@ function newGame(L,showWorld,vs,run){
   if(!vs&&typeof DAILY!=='undefined'&&DAILY&&DAILY.on){if(L===DAILY.L)vs='daily';else DAILY.on=false}
   if(typeof PZ!=='undefined'){PZ.on=false;document.body.classList.remove('paused')}
   if(L<1)L=1;if(!vs&&typeof VS!=='undefined'&&VS&&!VS.on)VS.lock=false;if(!vs){while(L>1&&!playable(L))L--;if(typeof VS!=='undefined'&&VS.on){mpSend({t:'quit'});VS.on=false;VS.playing=false;VS.lock=false;VS.res=null;$('opp').classList.remove('on');$('boost').style.visibility=''}}
-  gen++;level=L;if(!vs)store.set('busjam.level',level);$('menu').classList.remove('show');
+  gen++;twClear();level=L;if(!vs)store.set('busjam.level',level);$('menu').classList.remove('show');
   if(vs!=='coop'&&typeof coopOff==='function')coopOff();
   game=vs==='coop'?new CoopGame(level):new Game(level);startT=0;endT=0;
   if(vs===true)game.lt=null;if(game.lt==='rush'){game.arrived=RUSH.start;game.rushMax=RUSH.max;const nb=game.buses.length;game.rushRate=Math.max(1,Math.min(1.7,game.queue.length/nb/(4.6+nb*.03)))}   // piko valanda: ~1 autobusas per 5 s$('sign').classList.toggle('rush',game.lt==='rush');
@@ -2254,7 +2265,7 @@ function hintItems(){const g=game,wn=curWorld.name,o=[],on=new Set(g.mech.on);
   if(st.includes('color'))o.push(['sp_color','🟧','Spalvota vieta','Paryškinta spalva vieta stotelėje tinka tik tos spalvos autobusui.']);
   if(st.includes('short'))o.push(['sp_short','🌳','Sutrumpinta vieta','Vieta su žaliąja salele tinka tik trumpiems autobusams (2 langelių), taksi ir lengvosioms mašinoms.']);
   if(st.includes('repair'))o.push(['sp_repair','🚧','Remontuojama vieta','Bus atidaryta, kai iš stotelės išvažiuos nurodytas skaičius autobusų 🔧.']);
-  if(g.movers.some(m=>m.kind==='tram'))o.push(['tram','🚋','Tramvajus','Bėgiais retkarčiais pravažiuoja tramvajus. Autobusas, išvažiuojantis tuo metu į jo kelią, atsitrenkia.']);
+  if(g.movers.some(m=>m.kind==='tram'))o.push(['tram','🚋','Tramvajus','Bėgiais retkarčiais pravažiuoja tramvajus. Autobusas, išvažiuojantis tuo metu į jo kelią, atsitrenkia. Jei tramvajus kelią kirs vėliau, autobusas palauks vietoje: virš jo matysi likusias sekundes, o jo vieta stotelėje jau bus pažymėta.']);
   if(g.movers.some(m=>m.kind==='caravan'))o.push(['caravan','🐪','Kupranugarių karavanas','Lėtai eina išoriniu keliu pirmyn ir atgal. Kur jis yra, ten išvažiuoti negalima.']);
   if(g.buses.some(b=>b.spin))o.push(['spin','🔄','Sukamieji diskai','Autobusas su mėlynu 🔄 ženklu stovi ant sukamojo disko ir kas 5 s apsisuka – priekis tampa galu. Ženklas sumirksi prieš apsisukant. Spausk, kai autobusas žiūri ten, kur kelias laisvas.']);
   if(g.oneway.length)o.push(['oneway','➜','Vienos krypties gatvės','Išvažiavęs į tokią gatvę autobusas suka ten, kur trumpiau iki stotelės (į kairę arba į dešinę gatve). Jei mėlyna rodyklė rodo priešingai – atsitrenks; palauk, kol kryptis pasikeis. Kryptis keičiasi kas 12 s (⇄ rodo, po kiek), tad kartais verta palaukti.']);
@@ -2289,9 +2300,9 @@ function showHints(){const it=hintItems();showCard(`<h2>💡 Šiame lygyje</h2><
   $('hok').onclick=()=>$('overlay').classList.remove('show');$('hint').classList.remove('new');
   const seen=store.get('busjam.seenHints',{});it.forEach(h=>seen[h[0]]=1);store.set('busjam.seenHints',seen)}
 function toast(t,s){const el=$('toast');el.innerHTML=t+(s?`<small>${s}</small>`:'');el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
-function layout(){
+function layout(){   // M (aikštelės paraštę) nustato buildWorld: jei keistume čia, dviejų žaidėjų režimuose autobusai važiuotų pro šalį nuo kelio
   const w=worldOf(level),vw=$('view').clientWidth;
-  cell=Math.max(44,Math.min(58,Math.floor(vw/(game.W+3.4))));M=Math.round(cell*.7);U=Math.round(cell*.86);
+  cell=Math.max(44,Math.min(58,Math.floor(vw/(game.W+3.4))));U=Math.round(cell*.86);
   document.documentElement.style.setProperty('--curb',w.curb);{const hc={Miestas:['#1d3557','#0f1b2d','#3b82f6'],Miškas:['#1f4d2c','#0c2214','#22c55e'],Dykuma:['#7a3b12','#2e1607','#f59e0b'],Žiema:['#1e3a7a','#0c1a3d','#38bdf8']}[w.name]||['#1d3557','#0f1b2d','#3b82f6'];const ds=document.documentElement.style;ds.setProperty('--hd1',hc[0]);ds.setProperty('--hd2',hc[1]);ds.setProperty('--wa',hc[2])}
   document.body.style.backgroundImage=css(w.out);document.body.style.backgroundSize=cell*4.2+'px';
   $('platform').style.background=css(w.plat);$('platform').style.backgroundSize=cell*2+'px';
@@ -2343,7 +2354,7 @@ function buildWorld(){
    ${g}<path d="${d}" stroke="rgba(255,255,255,.5)" stroke-width="2.5" fill="none" stroke-dasharray="${C*.3} ${C*.22}"/>${z}${dec}
    </svg>`;
   game.obst.forEach(k=>{const x=k%W,y=Math.floor(k/W),rd=game.blk.includes(k),e=div('lob',{left:px(ox+x*C),top:px(oy+y*C),width:px(C),height:px(C)});e.dataset.k=k;e.innerHTML=`<svg width="${C}" height="${C}" overflow="visible" style="position:absolute;left:0;top:0">${obstSVG(w.name,C/2,C/2,C,rd,rc.includes(x))}</svg>`;wd.appendChild(e)});
-  game.inLot.forEach(id=>{
+  [...game.inLot,...twIds()].forEach(id=>{   // ir laukiantys tramvajaus: vieta stotelėje jau jų, bet stovi dar čia
     const b=game.buses[id],xs=b.cells.map(c=>c[0]),ys=b.cells.map(c=>c[1]),mx=Math.min(...xs),my=Math.min(...ys);
     const el=div('bus',{left:px(ox+mx*C),top:px(oy+my*C),width:px((Math.max(...xs)-mx+1)*C),height:px((Math.max(...ys)-my+1)*C)});
     el.dataset.id=id;el.dataset.dir=b.dir;el.innerHTML=lotBusSVG(b)+lockHTML(b)+leafHTML(b)+spinHTML(b)+goldHTML(b);b25fix(el,b);wd.appendChild(el);
@@ -2401,7 +2412,7 @@ function lockHTML(b){if(b.heat>0)return `<div class="lk heat"><span>🔥 ${b.hea
 function zMin(){const v=$('view');return Math.min(1,v.clientWidth/WW,v.clientHeight/WH)}
 function applyV(){const v=$('view'),vw=v.clientWidth,vh=v.clientHeight,sw=WW*V.z,sh=WH*V.z;
   V.tx=sw<=vw?(vw-sw)/2:Math.min(0,Math.max(vw-sw,V.tx));V.ty=sh<=vh?0:Math.min(0,Math.max(vh-sh,V.ty));
-  $('world').style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.z})`}
+  $('world').style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.z})`;twPos()}
 function zoomAt(nz,px,py){nz=Math.max(zMin(),Math.min(1.8,nz));const ax=(px-V.tx)/V.z,ay=(py-V.ty)/V.z;V.z=nz;V.tx=px-ax*nz;V.ty=py-ay*nz;applyV()}
 function defaultView(){const v=$('view');V.z=Math.max(zMin(),Math.min(1,Math.max(.75,v.clientWidth/WW)));V.tx=(v.clientWidth-WW*V.z)/2;V.ty=0;
   if(typeof COOP!=='undefined'&&COOP&&COOP.on&&!COOP.host&&game&&game.S)V.ty=v.clientHeight-(game.H+2)*cell*V.z;   // coop svečias: matosi apatinis žiedo kelias prie jo stotelės
@@ -2556,22 +2567,50 @@ function makeFly0(b,base){const f=document.createElement('div');f.className='fly
 function tramDelay(cells,dur){if(!game.movers||!game.movers.some(m=>m.kind==='tram'))return 0;const cs=new Set(cells.map(c=>c[0]+','+c[1])),t0=performance.now()+150,
     hit=t=>game.movers.some((m,i)=>m.kind==='tram'&&game.moverAt(i,t).some(c=>cs.has(c[0]+','+c[1])));
   for(let d=0;d<20000;d+=150){let ok=true;for(let t=0;t<=dur;t+=100)if(hit(t0+d+t)){ok=false;break}if(ok)return d}return 0}
+/* --- autobusas laukia tramvajaus: virš jo – kiek liko, mirksi avariniai žibintai, o jo vieta stotelėje pažymėta --- */
+// id → {st: stotelė, si: vieta, t0, t1: laukimo pradžia ir pabaiga, go: jau važiuoja, bd: ženkliukas, mk: žyma stotelėje}; įrašas lieka, kol autobusas atvažiuoja
+var TW=new Map();
+const TWI='<svg viewBox="0 0 24 24"><path d="M7.5 2.2h9M12 2.2v3M6.4 22.6l1.6-2.4M17.6 22.6L16 20.2" stroke="#cbd5e1" stroke-width="1.7" stroke-linecap="round"/><rect x="4.5" y="4.8" width="15" height="15.4" rx="4" fill="#dc2626"/><rect x="6.6" y="7.2" width="10.8" height="5.6" rx="1.6" fill="#bfe3ff"/><rect x="4.5" y="14" width="15" height="2.1" fill="#fef2f2"/><circle cx="8.2" cy="18" r="1.15" fill="#fde047"/><circle cx="15.8" cy="18" r="1.15" fill="#fde047"/></svg>';
+const lotEl=id=>$('world').querySelector(`.bus[data-id="${id}"]`),twIds=()=>[...TW].filter(q=>!q[1].go).map(q=>q[0]),twSec=w=>Math.max(1,Math.ceil((w.t1-performance.now())/1000));
+function twAdd(b,st,si,ms){if(ms<750)return false;const now=performance.now();TW.set(b.id,{st,si,t0:now,t1:now+ms,go:false});twDraw();return true}   // trumpo stabtelėjimo nežymim
+function twGo(id){const w=TW.get(id);if(w){w.go=true;if(w.bd)w.bd.remove();if(twMsg(id))$('toast').classList.remove('show')}}
+const twMsg=id=>{const e=$('tws');return e&&+e.dataset.id===id?e:null};   // sekundės pranešime apie šį autobusą
+function twDrop(id){const w=TW.get(id);if(!w)return;twGo(id);if(w.mk)w.mk.remove();TW.delete(id)}
+function twClear(){[...TW.keys()].forEach(twDrop)}
+// nupiešia, ko trūksta: aikštelė ir stotelė gali būti perpieštos laukimo metu (pasuktas telefonas, papildoma vieta, kiti dažai)
+function twDraw(){TW.forEach((w,id)=>{const b=game.buses[id],el=w.go?null:lotEl(id),bay=SD(w.st).bays.children[w.si],k=U*bayK(b.len);
+  if(el&&!el.classList.contains('tw')){el.classList.add('tw');const C=cell,P=n=>parseFloat(el.style.getPropertyValue(n))||0,rx=P('--rx'),ry=P('--ry'),W=P('width'),H=P('height'),A=(b.len/2-.2)*C,B=(b.len===1?.2:.29)*C,hx=b.dir%2?A:B,hy=b.dir%2?B:A;
+    for(const [x,y,z] of [[-hx,.15*C-hy,1],[hx,.15*C-hy,1],[-hx,hy,.3],[hx,hy,.3]])el.appendChild(div('hz',{left:W/2+x+rx*z+'px',top:H/2+y+ry*z+'px'}));   // du – ant stogo krašto, du – prie buferio
+    w.ax=P('left')+W/2+rx*.6;w.ay=P('top')+.12*C+ry;if(w.bd)w.bd.remove();if(w.mk)w.mk.remove();
+    w.bd=div('twb',{});w.bd.innerHTML=`<div>${TWI}<span></span><u><i></i></u></div>`;$('view').appendChild(w.bd);w.n=0;
+    w.bd.querySelector('i').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:w.t1-w.t0,fill:'forwards'}).currentTime=performance.now()-w.t0}
+  if(bay&&!bay.contains(w.mk)){w.mk=div('twm'+(w.st?' flip':''),{width:k+'px',height:k*b.len+'px',top:(w.st?5:bayTop(w.si))+'px'});w.mk.style.setProperty('--c',b.color===VIPC?'#f2c94c':COLORS[b.color]);w.mk.innerHTML=TWI;bay.appendChild(w.mk)}});twPos()}
+// ženkliukas fiksuoto dydžio, todėl gyvena ne aikštelėje, o virš jos; autobusui išslinkus už ekrano – slepiamas
+function twPos(){if(!TW.size)return;const v=$('view'),vw=v.clientWidth,vh=v.clientHeight;TW.forEach(w=>{if(w.go||!w.bd)return;const x=V.tx+w.ax*V.z,y=V.ty+w.ay*V.z,X=Math.max(32,Math.min(vw-32,x)),s=w.bd.style;
+  s.visibility=x<0||x>vw||y<-cell*V.z||y>vh?'hidden':'';s.transform=`translate(${Math.round(X)}px,${Math.round(Math.max(36,y))}px)`;s.setProperty('--a',Math.round(x-X)+'px')})}
+function twTap(id){const w=TW.get(id);if(!w||w.go)return false;sfx('locked');toast(TWI+' Laukia tramvajaus',`Išvažiuos po <span id="tws" data-id="${id}">${twSec(w)}</span> s · vieta stotelėje jau užimta`);
+  if(w.bd)w.bd.firstChild.animate([{scale:1},{scale:1.25},{scale:1}],{duration:320,easing:'ease-out'});return true}
+setInterval(()=>{if(!TW.size)return;TW.forEach((w,id)=>{const s=(game.S?game.S[w.st]:game).slots[w.si];if(s&&s.busId===id&&!s.ready)return;const e=w.go?null:lotEl(id);if(e)e.remove();twDrop(id)});   // dviese: kūrėjo telefone jau atvažiavo
+  twDraw();TW.forEach((w,id)=>{const n=twSec(w);if(!w.go&&w.bd&&n!==w.n){w.n=n;w.bd.querySelector('span').textContent=n+' s';const e=twMsg(id);if(e)e.textContent=n}})},100);
+function busMid(b){const xs=b.cells.map(c=>wx(c[0])),ys=b.cells.map(c=>wy(c[1]));return toScreen((Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2)}   // autobuso vidurys ekrane
 function flyToBay(b,res,el){
-  const si=res.slot,rr=el.getBoundingClientRect(),cx=rr.left+rr.width/2,cy=rr.top+rr.height/2,a0=[0,90,180,-90][b.dir];
+  const si=res.slot,a0=[0,90,180,-90][b.dir],g=gen;
   el.animate([{transform:'translate(0,0)'},{transform:'translate(1px,-1px)'},{transform:'translate(-1px,1px)'},{transform:'translate(0,0)'}],{duration:150});
-  const cy0=clampY(),bc=bayCenter(si,b.len),base=cell*V.z,wp=[{x:cx,y:cy}];
-  const rg=route(res.ex,res.ey,bc.x),tw=tramDelay(rg,Math.min(3200,rg.length*170+500));if(tw>0&&!store.get('busjam.tramTip',0)){store.set('busjam.tramTip',1);toast('🚋 Autobusas laukia','Pirma pravažiuos tramvajus')}
-  let rp=compress(rg.map(([x,y])=>toScreen(wx(x),wy(y))));if(!rp.length)rp=[toScreen(wx(res.ex),wy(res.ey))];
-  rp.forEach(q=>{q.y=Math.max(q.y,cy0)});wp.push(...rp);const T=rp[rp.length-1].y;
-  wp.push({x:bc.x,y:T},{x:bc.x,y:bc.y,s:U*bayK(b.len)/base});
-  const pts=headings([{pts:roundCorners(compress(wp),base*.75)}]);
-  const rear=base*b.len/2,rad=a0*Math.PI/180;
-  setTimeout(()=>{if(!el.isConnected)return;el.remove();puffs(cx-Math.sin(rad)*rear,cy+Math.cos(rad)*rear,a0);
-    const f=makeFly(b,base),g=gen;sfx('drive');
+  const rg=route(res.ex,res.ey,bayCenter(si,b.len).x),ms=150+tramDelay(rg,Math.min(3200,rg.length*170+500));
+  if(twAdd(b,0,si,ms)&&!store.get('busjam.tramTip',0)){store.set('busjam.tramTip',1);toast(TWI+' Autobusas laukia','Pirma pravažiuos tramvajus · vieta stotelėje jau užimta')}
+  // kelias ekrane skaičiuojamas tik išvažiuojant: kol laukta tramvajaus, aikštelę galėjo pastumti, priartinti ar perpiešti
+  setTimeout(()=>{if(g!==gen)return;twGo(b.id);const e=lotEl(b.id);if(e)e.remove();
+    const {x:cx,y:cy}=busMid(b),cy0=clampY(),bc=bayCenter(si,b.len),base=cell*V.z,wp=[{x:cx,y:cy}];
+    let rp=compress(rg.map(([x,y])=>toScreen(wx(x),wy(y))));if(!rp.length)rp=[toScreen(wx(res.ex),wy(res.ey))];
+    rp.forEach(q=>{q.y=Math.max(q.y,cy0)});wp.push(...rp);const T=rp[rp.length-1].y;
+    wp.push({x:bc.x,y:T},{x:bc.x,y:bc.y,s:U*bayK(b.len)/base});
+    const pts=headings([{pts:roundCorners(compress(wp),base*.75)}]),rear=base*b.len/2,rad=a0*Math.PI/180;
+    puffs(cx-Math.sin(rad)*rear,cy+Math.cos(rad)*rear,a0);
+    const f=makeFly(b,base);sfx('drive');
     animatePath(f,pts,620).onfinish=()=>{
       const go=()=>{if(g!==gen){f.remove();return}
         if($('bays').children[si].querySelector('.bbus.leaving'))return setTimeout(go,120);
-        f.remove();game.markReady(si,b.id,performance.now());renderSlots();sfx('arrive')};go()}},150+tw);
+        f.remove();twDrop(b.id);game.markReady(si,b.id,performance.now());renderSlots();sfx('arrive')};go()}},ms);
 }
 // kombo: kiekvienas pilnas išvažiavęs autobusas didina kombo, kol eilė juda be sustojimų.
 // Nutrūksta, jei eilė stovi ilgiau nei 1,3 s (o į stotelę neatvažiuoja joks autobusas) arba autobusas atsitrenkia.
@@ -2611,7 +2650,7 @@ function bumpFx(b,res,el){if(typeof bangFx==='function')bangFx(b);
 }
 function onTap(id,el){
   if(PZ.on)resumeGame();   // paspausta dar nespėjus baigtis pauzei – kitaip laikrodis nušoktų į priekį
-  if(game.status!=='play')return;if(VS.lock)return;if(COOP.on)return coopLocalTap(id,el);
+  if(game.status!=='play')return;if(VS.lock)return;if(twTap(id))return;if(COOP.on)return coopLocalTap(id,el);
   if(game.buses[id])game.buses[id].touch=performance.now();
   if(stormCovers(id)){sfx('locked');toast('🌪️ Audra – palauk','');return}
   const res=game.tap(id,performance.now());if(res.ignored)return;if(res.cleared&&res.cleared.length)setTimeout(()=>updObs(res.cleared),300);else if(game.robs.some(o=>o.kind==='truck'))updObs();
@@ -3431,16 +3470,17 @@ function cDepartBay(st,cur){if(!st)return departBay(cur);cur.classList.remove('o
   for(let k=0;k<=10;k++){const t=k/10;back.push({x:(1-t)**2*x0+2*(1-t)*t*x0+t*t*ex,y:(1-t)**2*y0+2*(1-t)*t*T+t*t*T})}
   const pts=headings([{pts:back,back:true},{pts:[{x:ex,y:T},{x:x0-cell,y:T},{x:-cell*3,y:T,s:1}]}]);pts.forEach((p,i)=>{if(i<=11)p.s=s});
   setTimeout(()=>{cur.remove();const f=makeFly(b,cell);sfx('depart');animatePath(f,pts,420).onfinish=()=>f.remove()},250)}
-function cFlyToBay(st,b,res,el){const si=res.slot,rr=el.getBoundingClientRect(),cx=rr.left+rr.width/2,cy=rr.top+rr.height/2,a0=[0,90,180,-90][b.dir];
-  const v=$('view').getBoundingClientRect(),bc=cBayCenter(st,si,b.len),base=cell*V.z,wp=[{x:cx,y:cy}];
-  const rg=route(res.ex,res.ey,bc.x,st?game.H:-1),tw=tramDelay(rg,Math.min(3200,rg.length*170+500)),rp=compress(rg.map(([x,y])=>toScreen(wx(x),wy(y))));
-  rp.forEach(q=>{q.y=st?Math.min(q.y,v.bottom-base*.5):Math.max(q.y,v.top+base*.5)});wp.push(...rp);const T=rp[rp.length-1].y;
-  wp.push({x:bc.x,y:T},{x:bc.x,y:bc.y,s:U*bayK(b.len)/base});const pts=headings([{pts:roundCorners(compress(wp),base*.75)}]),rear=base*b.len/2,rad=a0*Math.PI/180;
-  setTimeout(()=>{if(!el.isConnected)return;el.remove();puffs(cx-Math.sin(rad)*rear,cy+Math.cos(rad)*rear,a0);const f=makeFly(b,base),g=gen;sfx('drive');COOP.flies[b.id]=f;
+function cFlyToBay(st,b,res,el){const si=res.slot,a0=[0,90,180,-90][b.dir],g=gen;
+  const rg=route(res.ex,res.ey,cBayCenter(st,si,b.len).x,st?game.H:-1),ms=150+tramDelay(rg,Math.min(3200,rg.length*170+500)),tw=twAdd(b,st,si,ms);
+  setTimeout(()=>{const e=tw?lotEl(b.id):el;if(g!==gen||!e||!e.isConnected)return;twGo(b.id);e.remove();   // laukusio tramvajaus elementas galėjo būti perpieštas
+    const v=$('view').getBoundingClientRect(),{x:cx,y:cy}=busMid(b),bc=cBayCenter(st,si,b.len),base=cell*V.z,wp=[{x:cx,y:cy}],rp=compress(rg.map(([x,y])=>toScreen(wx(x),wy(y))));
+    rp.forEach(q=>{q.y=st?Math.min(q.y,v.bottom-base*.5):Math.max(q.y,v.top+base*.5)});wp.push(...rp);const T=rp[rp.length-1].y;
+    wp.push({x:bc.x,y:T},{x:bc.x,y:bc.y,s:U*bayK(b.len)/base});const pts=headings([{pts:roundCorners(compress(wp),base*.75)}]),rear=base*b.len/2,rad=a0*Math.PI/180;
+    puffs(cx-Math.sin(rad)*rear,cy+Math.cos(rad)*rear,a0);const f=makeFly(b,base);sfx('drive');COOP.flies[b.id]=f;
     animatePath(f,pts,620).onfinish=()=>{const go=()=>{if(g!==gen){f.remove();return}if(SD(st).bays.children[si].querySelector('.bbus.leaving'))return setTimeout(go,120);
-        f.remove();delete COOP.flies[b.id];
+        f.remove();delete COOP.flies[b.id];twDrop(b.id);
         if(COOP.host){const now=performance.now();game.cready(st,si,b.id,now);coopEmit({e:'ready',st,si,id:b.id,now});sfx('arrive')}
-        cRenderSlots(st)};go()}},150+tw)}
+        cRenderSlots(st)};go()}},ms)}
 /* --- įvykiai --- */
 function coopEmit(ev){COOP.seq++;mpSend({t:'ce',n:COOP.seq,ev})}
 function coopForeign(id,st){const b=game.buses[id];return !!b&&b.kind!=='esc'&&game.own&&game.own[b.color]!=null&&game.own[b.color]!==st}

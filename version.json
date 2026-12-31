@@ -1,1 +1,1 @@
-{"version": "2.3.0", "notes": "Netyčinis „atgal“ braukimas nebeuždaro žaidimo, nebaigtas lygis išsaugomas ir tęsiamas, o be interneto visada atsidaro naujausia versija"}
+{"version": "2.3.1", "notes": "Kai autobusas laukia, kol pravažiuos tramvajus, virš jo matosi likusios sekundės, jis mirksi, o jo vieta stotelėje jau pažymėta. Pataisyta: autobusas retkarčiais dingdavo, o jo vieta likdavo užimta; žaidžiant dviese autobusai važiuodavo ne per kelio vidurį"}
